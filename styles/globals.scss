@@ -1,0 +1,139 @@
+@import 'fonts/inter/inter.css';
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+}
+
+body {
+  background-image: url(../public/bg.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.token-input {
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  font-family: 'Inter var';
+  font-size: 24px;
+  font-weight: 500;
+  flex: 1 1 auto;
+  &:focus {
+    outline: none;
+  }
+}
+
+.docs-page {
+  .side-bar {
+    position: fixed;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    top: 0;
+    border-right: solid 1px gray;
+    overflow-y: auto;
+    padding-bottom: 200px;
+
+    &::-webkit-scrollbar {
+      width: 1px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #888;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+
+    .list-item {
+      .menu-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 8px;
+        border-radius: 10px;
+        line-height: 40px;
+
+        &:hover {
+          color: white;
+          cursor: pointer;
+          .icon {
+            fill: white;
+          }
+        }
+      }
+
+      .menu-list {
+        padding-left: 20px;
+        height: 0;
+        overflow: hidden;
+
+        &[data-open='true'] {
+          height: 100%;
+        }
+      }
+    }
+  }
+
+  .content {
+    width: 100%;
+    padding-left: 320px;
+
+    .doc-page {
+      padding-top: 20px;
+      min-height: 80vh;
+      width: 100%;
+    }
+  }
+
+  table {
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    th {
+      height: 40px;
+    }
+
+    td,
+    th,
+    th:first-of-type,
+    td:first-of-type,
+    th:last-of-type,
+    td:last-of-type {
+      padding: 5px 20px;
+      border: solid 1px gray;
+    }
+  }
+
+  figcaption {
+    font-size: 0.9rem;
+    font-style: italic;
+    padding-left: 5px;
+    padding-right: 5px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  // get gatsby images to show in IE11
+  // see https://github.com/gatsbyjs/gatsby/issues/30053
+  .object-fit-polyfill[style] {
+    position: static !important;
+  }
+}
